@@ -31,8 +31,10 @@ Pengunjung* createChild(string id, string nama, int nomor) {
 Wahana* findParent(string id) {
     Wahana* bantu = headParent;
     while (bantu != nullptr) {
-        if (bantu->idWahana == id) return bantu;
-        bantu = bantu->next;
+        if (bantu->idWahana == id){
+            return bantu;
+            bantu = bantu->next;
+        }
     }
     return nullptr;
 }
@@ -43,14 +45,18 @@ Pengunjung* findChild(Wahana* parent, string idPengunjung) {
 
     Pengunjung* bantu = parent->headReguler;
     while (bantu != nullptr) {
-        if (bantu->idPengunjung == idPengunjung) return bantu;
-        bantu = bantu->next;
+        if (bantu->idPengunjung == idPengunjung){
+            return bantu;
+            bantu = bantu->next;
+        }
     }
 
     bantu = parent->headVIP;
     while (bantu != nullptr) {
-        if (bantu->idPengunjung == idPengunjung) return bantu;
-        bantu = bantu->next;
+        if (bantu->idPengunjung == idPengunjung){
+            return bantu;
+            bantu = bantu->next;
+        }
     }
     return nullptr;
 }
@@ -59,54 +65,61 @@ Pengunjung* findChild(Wahana* parent, string idPengunjung) {
 bool idPengunjungSudahAda(string id) {
     Wahana* p = headParent;
     while (p != nullptr) {
-        if (findChild(p, id) != nullptr) return true;
-        p = p->next;
+        if (findChild(p, id) != nullptr){
+            return true;
+            p = p->next;
+        }
     }
     return false;
 }
 
 // INSERT PARENT
 void insertParent(string id, string nama, string status) {
-    if (id.empty() || nama.empty()) {
+    if (id.empty() || nama.empty()){
         cout << "ID dan nama wahana tidak boleh kosong.\n";
         return;
     }
-    if (status != "Operasional" && status != "Maintenance") {
+    if (status != "Operasional" && status != "Maintenance"){
         cout << "Status harus Operasional atau Maintenance.\n";
         return;
     }
-    if (findParent(id) != nullptr) {
+    if (findParent(id) != nullptr){
         cout << "ID wahana sudah digunakan.\n";
         return;
     }
 
     Wahana* baru = createParent(id, nama, status);
-    if (headParent == nullptr) {
+    if (headParent == nullptr){
         headParent = baru;
     } else {
         Wahana* bantu = headParent;
-        while (bantu->next != nullptr) bantu = bantu->next;
-        bantu->next = baru;
+        while (bantu->next != nullptr){
+            bantu = bantu->next;
+            bantu->next = baru;
+        }
     }
     cout << "Wahana berhasil ditambahkan.\n";
 }
 
 // DELETE PARENT
-void deleteParent(string id) {
+void deleteParent(string id){
     Wahana* bantu = headParent;
     Wahana* sebelum = nullptr;
 
-    while (bantu != nullptr && bantu->idWahana != id) {
+    while (bantu != nullptr && bantu->idWahana != id){
         sebelum = bantu;
         bantu = bantu->next;
     }
-    if (bantu == nullptr) {
+    if (bantu == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
 
-    if (sebelum == nullptr) headParent = bantu->next;
-    else sebelum->next = bantu->next;
+    if (sebelum == nullptr){
+        headParent = bantu->next;
+    }else{
+        sebelum->next = bantu->next;
+    }
 
     clearChildList(bantu->headReguler);
     clearChildList(bantu->headVIP);
@@ -115,88 +128,84 @@ void deleteParent(string id) {
 }
 
 // PRINT PARENT
-void printParent() {
-    if (headParent == nullptr) {
+void printParent(){
+    if (headParent == nullptr){
         cout << "Belum ada data wahana.\n";
         return;
     }
 
     cout << "\n========== DAFTAR WAHANA ==========\n";
     Wahana* bantu = headParent;
-    while (bantu != nullptr) {
-        cout << "ID: " << bantu->idWahana
-             << " | Nama: " << bantu->namaWahana
-             << " | Status: " << bantu->status << '\n';
+    while (bantu != nullptr){
+        cout << "ID: " << bantu->idWahana << " | Nama: " << bantu->namaWahana << " | Status: " << bantu->status << '\n';
         bantu = bantu->next;
     }
 }
 
 // INSERT CHILD
-void insertChild(string idWahana, string idPengunjung,
-                 string namaPengunjung, int jenis) {
+void insertChild(string idWahana, string idPengunjung, string namaPengunjung, int jenis){
     Wahana* parent = findParent(idWahana);
 
-    if (parent == nullptr) {
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
-    if (parent->status != "Operasional") {
+    if (parent->status != "Operasional"){
         cout << "Wahana sedang Maintenance. Antrean tidak dapat ditambahkan.\n";
         return;
     }
-    if (idPengunjung.empty() || namaPengunjung.empty()) {
+    if (idPengunjung.empty() || namaPengunjung.empty()){
         cout << "ID dan nama pengunjung tidak boleh kosong.\n";
         return;
     }
-    if (idPengunjungSudahAda(idPengunjung)) {
+    if (idPengunjungSudahAda(idPengunjung)){
         cout << "ID pengunjung sudah digunakan.\n";
         return;
     }
-    if (jenis != 1 && jenis != 2) {
+    if (jenis != 1 && jenis != 2){
         cout << "Jenis antrean tidak valid. Pilih 1 atau 2.\n";
         return;
     }
 
-    Pengunjung* baru = createChild(idPengunjung, namaPengunjung,
-                                   nomorAntreanBerikutnya++);
+    Pengunjung* baru = createChild(idPengunjung, namaPengunjung, nomorAntreanBerikutnya++);
     Pengunjung*& head = (jenis == 1) ? parent->headReguler : parent->headVIP;
 
-    if (head == nullptr) head = baru;
-    else {
+    if (head == nullptr){
+        head = baru;
+    }else {
         Pengunjung* bantu = head;
-        while (bantu->next != nullptr) bantu = bantu->next;
-        bantu->next = baru;
+        while (bantu->next != nullptr){
+            bantu = bantu->next;
+            bantu->next = baru;
+        }
     }
 
-    cout << "Pengunjung berhasil masuk antrean "
-         << (jenis == 1 ? "Reguler" : "VIP")
-         << ". Nomor antrean: " << baru->nomorAntrean << '\n';
+    cout << "Pengunjung berhasil masuk antrean " << (jenis == 1 ? "Reguler" : "VIP") << ". Nomor antrean: " << baru->nomorAntrean << '\n';
 }
 
 // DELETE CHILD
-void deleteChild(string idWahana, string idPengunjung) {
+void deleteChild(string idWahana, string idPengunjung){
     Wahana* parent = findParent(idWahana);
-    if (parent == nullptr) {
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
 
-    for (int jenis = 1; jenis <= 2; ++jenis) {
+    for (int jenis = 1; jenis <= 2; ++jenis){
         Pengunjung*& head = (jenis == 1) ? parent->headReguler : parent->headVIP;
         Pengunjung* bantu = head;
         Pengunjung* sebelum = nullptr;
 
-        while (bantu != nullptr && bantu->idPengunjung != idPengunjung) {
+        while (bantu != nullptr && bantu->idPengunjung != idPengunjung){
             sebelum = bantu;
             bantu = bantu->next;
         }
 
-        if (bantu != nullptr) {
+        if (bantu != nullptr){
             if (sebelum == nullptr) head = bantu->next;
             else sebelum->next = bantu->next;
             delete bantu;
-            cout << "Pengunjung berhasil dihapus dari antrean "
-                 << (jenis == 1 ? "Reguler" : "VIP") << ".\n";
+            cout << "Pengunjung berhasil dihapus dari antrean " << (jenis == 1 ? "Reguler" : "VIP") << ".\n";
             return;
         }
     }
@@ -204,18 +213,18 @@ void deleteChild(string idWahana, string idPengunjung) {
 }
 
 // UPDATE CHILD
-void updateChild(string idWahana, string idPengunjung, string namaBaru) {
+void updateChild(string idWahana, string idPengunjung, string namaBaru){
     Wahana* parent = findParent(idWahana);
-    if (parent == nullptr) {
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
     Pengunjung* child = findChild(parent, idPengunjung);
-    if (child == nullptr) {
+    if (child == nullptr){
         cout << "Pengunjung tidak ditemukan.\n";
         return;
     }
-    if (namaBaru.empty()) {
+    if (namaBaru.empty()){
         cout << "Nama baru tidak boleh kosong.\n";
         return;
     }
@@ -225,47 +234,45 @@ void updateChild(string idWahana, string idPengunjung, string namaBaru) {
 }
 
 // PRINT CHILD per Parent
-void printChildByParent(Wahana* parent) {
-    if (parent == nullptr) {
+void printChildByParent(Wahana* parent){
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
 
-    cout << "\nWahana: " << parent->namaWahana
-         << " (" << parent->idWahana << ")"
-         << " | Status: " << parent->status << '\n';
+    cout << "\nWahana: " << parent->namaWahana << " (" << parent->idWahana << ")" << " | Status: " << parent->status << '\n';
 
     cout << "\n--- ANTREAN REGULER ---\n";
     Pengunjung* bantu = parent->headReguler;
-    if (bantu == nullptr) cout << "Belum ada antrean Reguler.\n";
-    while (bantu != nullptr) {
-        cout << "No. " << bantu->nomorAntrean << " | "
-             << bantu->idPengunjung << " | "
-             << bantu->namaPengunjung << '\n';
+    if (bantu == nullptr){
+        cout << "Belum ada antrean Reguler.\n";
+    }
+    while (bantu != nullptr){
+        cout << "No. " << bantu->nomorAntrean << " | " << bantu->idPengunjung << " | " << bantu->namaPengunjung << '\n';
         bantu = bantu->next;
     }
 
     cout << "\n--- ANTREAN VIP ---\n";
     bantu = parent->headVIP;
-    if (bantu == nullptr) cout << "Belum ada antrean VIP.\n";
-    while (bantu != nullptr) {
-        cout << "No. " << bantu->nomorAntrean << " | "
-             << bantu->idPengunjung << " | "
-             << bantu->namaPengunjung << '\n';
+    if (bantu == nullptr){
+         cout << "Belum ada antrean VIP.\n";
+    }
+    while (bantu != nullptr){
+        cout << "No. " << bantu->nomorAntrean << " | " << bantu->idPengunjung << " | " << bantu->namaPengunjung << '\n';
         bantu = bantu->next;
     }
 }
 
 // PRINT ALL
 void printAll() {
-    if (headParent == nullptr) {
+    if (headParent == nullptr){
         cout << "Belum ada data.\n";
         return;
     }
 
     cout << "\n========== SELURUH DATA MULTI LINKED LIST ==========\n";
     Wahana* bantu = headParent;
-    while (bantu != nullptr) {
+    while (bantu != nullptr){
         printChildByParent(bantu);
         cout << "----------------------------------------------------\n";
         bantu = bantu->next;
@@ -275,11 +282,11 @@ void printAll() {
 // Panggil antrean (VIP diprioritaskan)
 void callNextQueue(string idWahana) {
     Wahana* parent = findParent(idWahana);
-    if (parent == nullptr) {
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
-    if (parent->status != "Operasional") {
+    if (parent->status != "Operasional"){
         cout << "Wahana sedang Maintenance. Pemanggilan dihentikan.\n";
         return;
     }
@@ -287,7 +294,7 @@ void callNextQueue(string idWahana) {
     bool dariVIP = (parent->headVIP != nullptr);
     Pengunjung*& head = dariVIP ? parent->headVIP : parent->headReguler;
 
-    if (head == nullptr) {
+    if (head == nullptr){
         cout << "Tidak ada pengunjung dalam antrean wahana ini.\n";
         return;
     }
@@ -306,13 +313,13 @@ void callNextQueue(string idWahana) {
 }
 
 // Ubah status wahana
-void changeRideStatus(string idWahana, string statusBaru) {
+void changeRideStatus(string idWahana, string statusBaru){
     Wahana* parent = findParent(idWahana);
-    if (parent == nullptr) {
+    if (parent == nullptr){
         cout << "Wahana tidak ditemukan.\n";
         return;
     }
-    if (statusBaru != "Operasional" && statusBaru != "Maintenance") {
+    if (statusBaru != "Operasional" && statusBaru != "Maintenance"){
         cout << "Status harus Operasional atau Maintenance.\n";
         return;
     }
@@ -321,41 +328,38 @@ void changeRideStatus(string idWahana, string statusBaru) {
 }
 
 // Ringkasan antrean
-void printQueueSummary() {
-    if (headParent == nullptr) {
+void printQueueSummary(){
+    if (headParent == nullptr){
         cout << "Belum ada data wahana.\n";
         return;
     }
 
     cout << "\n========== RINGKASAN ANTREAN ==========\n";
     Wahana* p = headParent;
-    while (p != nullptr) {
+    while (p != nullptr){
         int jumlahReguler = 0;
         int jumlahVIP = 0;
 
         Pengunjung* c = p->headReguler;
-        while (c != nullptr) {
+        while (c != nullptr){
             ++jumlahReguler;
             c = c->next;
         }
 
         c = p->headVIP;
-        while (c != nullptr) {
+        while (c != nullptr){
             ++jumlahVIP;
             c = c->next;
         }
 
-        cout << p->namaWahana
-             << " | Reguler: " << jumlahReguler
-             << " | VIP: " << jumlahVIP
-             << " | Total: " << jumlahReguler + jumlahVIP << '\n';
+        cout << p->namaWahana << " | Reguler: " << jumlahReguler << " | VIP: " << jumlahVIP << " | Total: " << jumlahReguler + jumlahVIP << '\n';
         p = p->next;
     }
 }
 
 // Bebaskan satu list Child
-void clearChildList(Pengunjung*& head) {
-    while (head != nullptr) {
+void clearChildList(Pengunjung*& head){
+    while (head != nullptr){
         Pengunjung* hapus = head;
         head = head->next;
         delete hapus;
@@ -363,8 +367,8 @@ void clearChildList(Pengunjung*& head) {
 }
 
 // Bebaskan semua
-void clearAll() {
-    while (headParent != nullptr) {
+void clearAll(){
+    while (headParent != nullptr){
         Wahana* hapus = headParent;
         headParent = headParent->next;
         clearChildList(hapus->headReguler);
@@ -374,7 +378,7 @@ void clearAll() {
 }
 
 // Data awal
-void isiDataAwal() {
+void isiDataAwal(){
     Wahana* w1 = createParent("W01", "Halilintar", "Operasional");
     Wahana* w2 = createParent("W02", "Kora-Kora", "Operasional");
     Wahana* w3 = createParent("W03", "Hysteria", "Operasional");
@@ -394,12 +398,12 @@ void isiDataAwal() {
 }
 
 // Menu Parent
-void menuParent() {
+void menuParent(){
     int pilih;
     string id, nama, status;
 
     do {
-        cout << "\n===== KELOLA PARENT / WAHANA =====\n";
+        cout << "\n===== KELOLA WAHANA =====\n";
         cout << "1. Tambah Wahana\n";
         cout << "2. Hapus Wahana\n";
         cout << "3. Cari Wahana\n";
@@ -429,11 +433,11 @@ void menuParent() {
                 cout << "ID Wahana yang dicari: ";
                 getline(cin, id);
                 Wahana* p = findParent(id);
-                if (p != nullptr)
-                    cout << "Ditemukan: " << p->namaWahana
-                         << " | Status: " << p->status << '\n';
-                else
+                if (p != nullptr){
+                    cout << "Ditemukan: " << p->namaWahana << " | Status: " << p->status << '\n';
+                }else{
                     cout << "Wahana tidak ditemukan.\n";
+                }
                 break;
             }
             case 4:
@@ -460,7 +464,7 @@ void menuChild() {
     string idWahana, idPengunjung, nama;
 
     do {
-        cout << "\n===== KELOLA CHILD / ANTREAN =====\n";
+        cout << "\n===== KELOLA ANTREAN =====\n";
         cout << "1. Tambah Pengunjung\n";
         cout << "2. Hapus Pengunjung\n";
         cout << "3. Cari Pengunjung\n";
@@ -499,25 +503,25 @@ void menuChild() {
                 Pengunjung* c = nullptr;
                 string jenisAntrean;
 
-                while (p != nullptr && c == nullptr) {
+                while (p != nullptr && c == nullptr){
                     c = p->headReguler;
 
-                    while (c != nullptr && c->idPengunjung != idPengunjung) {
+                    while (c != nullptr && c->idPengunjung != idPengunjung){
                         c = c->next;
                     }
 
-                    if (c != nullptr) {
+                    if (c != nullptr){
                         jenisAntrean = "Reguler";
                         break;
                     }
 
                     c = p->headVIP;
 
-                    while (c != nullptr && c->idPengunjung != idPengunjung) {
+                    while (c != nullptr && c->idPengunjung != idPengunjung){
                         c = c->next;
                     }
 
-                    if (c != nullptr) {
+                    if (c != nullptr){
                         jenisAntrean = "VIP";
                         break;
                     }
@@ -525,7 +529,7 @@ void menuChild() {
                     p = p->next;
                 }
 
-                if (c != nullptr) {
+                if (c != nullptr){
                     cout << "\n===== DATA PENGUNJUNG =====\n";
                     cout << "ID Pengunjung  : " << c->idPengunjung << '\n';
                     cout << "Nama           : " << c->namaPengunjung << '\n';
@@ -533,7 +537,7 @@ void menuChild() {
                     cout << "Jenis Antrean  : " << jenisAntrean << '\n';
                     cout << "ID Wahana      : " << p->idWahana << '\n';
                     cout << "Nama Wahana    : " << p->namaWahana << '\n';
-                } else {
+                }else{
                     cout << "Pengunjung tidak ditemukan.\n";
                 }
 
