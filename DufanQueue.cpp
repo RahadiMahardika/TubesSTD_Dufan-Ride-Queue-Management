@@ -202,10 +202,13 @@ void deleteChild(string idWahana, string idPengunjung){
         }
 
         if (bantu != nullptr){
-            if (sebelum == nullptr) head = bantu->next;
-            else sebelum->next = bantu->next;
-            delete bantu;
-            cout << "Pengunjung berhasil dihapus dari antrean " << (jenis == 1 ? "Reguler" : "VIP") << ".\n";
+            if (sebelum == nullptr){
+                head = bantu->next;
+            }else{
+                sebelum->next = bantu->next;
+                delete bantu;
+                cout << "Pengunjung berhasil dihapus dari antrean " << (jenis == 1 ? "Reguler" : "VIP") << ".\n";
+            }
             return;
         }
     }
