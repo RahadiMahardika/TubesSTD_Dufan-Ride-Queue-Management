@@ -1,10 +1,6 @@
 # TubesSTD_Dufan-Ride-Queue-Management
 Tubes_Semester3
 
-Berikut format laporan keseluruhan yang sudah disesuaikan persis dengan gaya laporan kating (**kak Joanne**), simple, to the point, tanpa bagian 1.6 yang kurang srek, dan sudah disinkronkan dengan kode final lu.
-
----
-
 # LAPORAN TUGAS BESAR
 ## Implementasi Struktur Data Multi Linked List pada Sistem Manajemen Antrean Wahana Dufan (Dufan Ride Queue Management)
 Disusun untuk memenuhi Tugas Besar Mata Kuliah Struktur Data (STD)
