@@ -12,8 +12,8 @@ int main() {
         cout << "\n============================================\n";
         cout << "       DUFAN RIDE QUEUE MANAGEMENT\n";
         cout << "============================================\n";
-        cout << "1. Kelola Data Wahana (Parent)\n";
-        cout << "2. Kelola Antrean Pengunjung (Child)\n";
+        cout << "1. Kelola Data Wahana\n";
+        cout << "2. Kelola Antrean Pengunjung\n";
         cout << "3. Panggil Antrean (VIP diprioritaskan)\n";
         cout << "4. Tampilkan Seluruh Data\n";
         cout << "5. Lihat Jumlah Antrean\n";
